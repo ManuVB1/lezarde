@@ -4,10 +4,12 @@
 Lancé chaque jour par GitHub Actions (.github/workflows/maj-georisques.yml).
 Aucun serveur : le fichier JSON est publié avec le site sur GitHub Pages.
 """
-import csv, io, json, sys, unicodedata, urllib.request, zipfile, datetime, os
+import csv, http.client, io, json, sys, time, unicodedata, urllib.request, zipfile, datetime, os
 
 URL = "https://files.georisques.fr/GASPAR/gaspar.zip"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "secheresse.json")
+ESSAIS = 4            # tentatives de téléchargement avant de passer en mode secours
+PANNE_MAX_JOURS = 10  # au-delà, le job échoue pour qu'un e-mail d'alerte parte
 
 
 def norm(s):
@@ -35,10 +37,21 @@ def iso(d):
     return None
 
 
-def main():
-    req = urllib.request.Request(URL, headers={"User-Agent": "lezarde-bot/1.0"})
-    raw = urllib.request.urlopen(req, timeout=300).read()
-    z = zipfile.ZipFile(io.BytesIO(raw))
+def telecharger():
+    """Télécharge gaspar.zip, en réessayant si le serveur coupe la connexion."""
+    for i in range(1, ESSAIS + 1):
+        try:
+            req = urllib.request.Request(URL, headers={"User-Agent": "lezarde-bot/1.0"})
+            with urllib.request.urlopen(req, timeout=120) as rep:
+                return zipfile.ZipFile(io.BytesIO(rep.read()))
+        except (OSError, http.client.HTTPException, zipfile.BadZipFile) as e:
+            print(f"Géorisques, essai {i}/{ESSAIS} : {e!r}")
+            if i < ESSAIS:
+                time.sleep(30 * i)
+    return None
+
+
+def lire_gaspar(z):
     name = next(n for n in z.namelist() if "catnat" in n.lower() and n.lower().endswith(".csv"))
     text = z.read(name).decode("utf-8-sig", errors="replace")
     dialect = csv.Sniffer().sniff(text[:5000], delimiters=";,\t")
@@ -67,10 +80,31 @@ def main():
 
     if n < 1000:  # garde-fou : on n'écrase pas les données si le fichier source est cassé
         sys.exit(f"Seulement {n} arrêtés trouvés : fichier source suspect, mise à jour annulée.")
+    return communes, n
+
+
+def main():
+    aujourdhui = datetime.date.today()
+    z = telecharger()
+    if z is not None:
+        communes, n = lire_gaspar(z)
+        date_gaspar = aujourdhui.isoformat()
+    else:
+        # Mode secours : on repart des dernières données publiées, complétées par le Journal officiel.
+        with open(OUT, encoding="utf-8") as f:
+            ancien = json.load(f)
+        date_gaspar = ancien.get("maj_gaspar") or ancien["maj"]
+        age = (aujourdhui - datetime.date.fromisoformat(date_gaspar)).days
+        if age > PANNE_MAX_JOURS:
+            sys.exit(f"Géorisques injoignable depuis {age} jours : vérifier l'adresse {URL}")
+        print(f"::warning::Géorisques injoignable, données GASPAR du {date_gaspar} conservées")
+        communes = {c: v[:2] for c, v in ancien["communes"].items()}
+        rejets = {c: v[2] for c, v in ancien["communes"].items() if len(v) > 2}
+        n = sum(len(v[1]) for v in communes.values())
 
     # ----- 2e source : Journal officiel (scripts/jo_catnat.py) + toutes les communes -----
-    for v in communes.values():
-        v.append([])  # [nom, arrêtés reconnus, demandes rejetées]
+    for code, v in communes.items():
+        v.append(rejets.get(code, []) if z is None else [])  # [nom, arrêtés reconnus, demandes rejetées]
     n_jo = 0
     try:
         req = urllib.request.Request("https://geo.api.gouv.fr/communes?fields=nom,code&format=json",
@@ -99,7 +133,8 @@ def main():
             v.pop()
 
     out = {
-        "maj": datetime.date.today().isoformat(),
+        "maj": aujourdhui.isoformat(),
+        "maj_gaspar": date_gaspar,  # dernier téléchargement réussi de Géorisques
         "source": "Géorisques (GASPAR) + Journal officiel (DILA)",
         "communes": dict(sorted(communes.items())),
     }
