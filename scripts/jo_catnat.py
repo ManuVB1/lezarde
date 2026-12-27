@@ -24,6 +24,14 @@ MOIS = {m: i + 1 for i, m in enumerate(
      "septembre", "octobre", "novembre", "decembre"])}
 
 
+VERSION = 2  # à augmenter pour faire relire les archives déjà traitées après un correctif
+
+
+def article_devant(s):
+    """Le JO écrit « Bardon (Le) » : on remet l'article devant (« Le Bardon »)."""
+    return re.sub(r"^(.+?)\s*\((les?|la|l['’])\)\s*$", r"\2 \1", (s or "").strip(), flags=re.I)
+
+
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
@@ -107,7 +115,7 @@ def parse_xml(raw, dep_by_name, idx, out):
                 dep = dep_by_name[norm(cells[p - 2])]
             if not dep:
                 continue
-            code = idx.get((dep, norm(commune)))
+            code = idx.get((dep, norm(commune))) or idx.get((dep, norm(article_devant(commune))))
             if not code:
                 print(f"  ? commune non trouvée : {commune} ({dep}) – {nor}")
                 continue
@@ -138,7 +146,7 @@ def main():
 
     liste = get(BASE).read().decode("utf-8", errors="replace")
     archives = sorted(set(re.findall(r'href="((?:Freemium_jorf_global|JORF)_[\d-]+\.tar\.gz)"', liste)))
-    a_lire = [a for a in archives if a.startswith("JORF_") and a not in etat["traites"]]
+    a_lire = [a for a in archives if a.startswith("JORF_") and (a not in etat["traites"] or etat.get("version", 1) < VERSION)]
     if backfill:
         a_lire = [a for a in archives if a.startswith("Freemium")][-1:] + a_lire
 
@@ -150,6 +158,7 @@ def main():
 
     etat["traites"] = sorted(set(etat["traites"]))[-400:]
     etat["lignes"] = sorted(out)
+    etat["version"] = VERSION
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(etat, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out)} lignes sécheresse issues du JO -> {OUT}")
