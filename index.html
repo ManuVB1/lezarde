@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lézarde – maisons fissurées, sécheresse et CatNat</title>
-<meta name="description" content="Ta maison se fissure ? Lézarde surveille ta commune, compte les jours qu'il te reste pour déclarer et prépare tes courriers.">
+<title>Maison fissurée et sécheresse : arrêtés CatNat par commune | Lézarde</title>
+<meta name="description" content="Ta maison se fissure ? Vérifie si ta commune est reconnue en catastrophe naturelle, les jours qu'il te reste pour déclarer, et prépare tes courriers. Gratuit, par Eauvéa.">
+<link rel="canonical" href="https://manuvb1.github.io/lezarde/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lézarde">
+<meta property="og:url" content="https://manuvb1.github.io/lezarde/">
+<meta property="og:title" content="Ta maison se fissure ? Vérifie ta commune">
+<meta property="og:description" content="Arrêtés sécheresse, délai pour déclarer, courriers prêts à envoyer. Gratuit, par Eauvéa, recherche de fuite sans casse.">
+<meta property="og:image" content="https://manuvb1.github.io/lezarde/icon-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lézarde","url":"https://manuvb1.github.io/lezarde/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Web","inLanguage":"fr-FR","isAccessibleForFree":true,"description":"Arrêtés de catastrophe naturelle sécheresse par commune, délais de déclaration et courriers pour les maisons fissurées.","publisher":{"@type":"Organization","@id":"https://eauvea.fr/#entreprise","name":"Eauvéa","url":"https://eauvea.fr/","telephone":"+33615366868"}}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15161b">
 <link rel="icon" href="icon-192.png">
@@ -69,7 +80,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:6px 2p
 .ringbox{display:flex;align-items:center;gap:18px;margin-top:16px;padding:16px;border-radius:18px;background:var(--bg)}
 .ring{position:relative;width:112px;height:112px;flex:none}
 .ring svg{transform:rotate(-90deg)}
-.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;line-height:1}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;line-height:1}
 .ring .num small{display:block;font-family:Inter;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
 .ringbox p{margin:0;font-size:15px}
 .ringbox b{font-weight:700}
@@ -138,13 +149,9 @@ li.done span{color:var(--muted);text-decoration:line-through;text-decoration-col
 .pro.star{background:var(--clay-soft)}
 .pro .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--clay);background:#fff;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
 
-/* alert sheet */
+/* bouton du bas */
 .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%);z-index:10}
 .dock .btn{width:100%;max-width:648px;display:flex;margin:0 auto;box-shadow:0 10px 30px -10px rgba(217,84,43,.6)}
-.sheet-bg{position:fixed;inset:0;background:rgba(21,22,27,.4);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:30}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:680px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:31}
-.sheet .grab{width:40px;height:5px;border-radius:99px;background:rgba(21,22,27,.15);margin:0 auto 14px}
-.open .sheet-bg{opacity:1;pointer-events:auto} .open .sheet{transform:none}
 footer{font-size:12px;color:var(--muted);margin-top:24px;text-align:center;line-height:1.6}
 footer a{color:var(--ink2)}
 .src{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -154,6 +161,27 @@ footer a{color:var(--ink2)}
 .srclist span{font-size:13px;color:var(--muted)}
 .hidden{display:none!important}
 a{color:var(--clay)}
+
+/* eauvéa */
+.by{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;background:rgba(21,22,27,.06);color:var(--ink2);text-decoration:none}
+.by b{color:#1e5075}
+.eau{margin-top:14px;padding:16px;border-radius:18px;background:#e6f0f7;border:1px solid #c9dfee}
+.eau h4{font-family:"Bricolage Grotesque";font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;color:#17405f}
+.eau p{margin:0 0 10px;font-size:14.5px;color:#2b4a5f}
+.eau ul{margin:0 0 12px;padding-left:18px;font-size:14.5px;color:#2b4a5f}
+.eau li{margin:4px 0}
+.eau .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eau .acts .btn:first-child{grid-column:1/-1}
+.btn{text-decoration:none}
+.btn.blue{background:#1e5075;color:#fff}
+.btn.lite{background:#fff;color:#1e5075;border:1px solid #b9d4e6}
+.eau small{display:block;margin-top:10px;font-size:12.5px;color:#4d6779}
+.btn.line{background:#fff;color:var(--ink);border:1px solid rgba(21,22,27,.16)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.duo .btn{padding:14px 10px}
+.towns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.towns button{font:inherit;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.note{margin-top:14px;padding:13px 14px;border-radius:16px;background:var(--yellow-soft);color:#6d4a10;font-size:14px}
 </style>
 </head>
 <body>
@@ -161,13 +189,13 @@ a{color:var(--clay)}
 
 <nav>
   <div class="logo"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f39a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2l-4 7 5 4-4 9"/></svg></i>lézarde</div>
-  <span class="pill">Bêta</span>
+  <a class="by" href="https://eauvea.fr/?utm_source=lezarde&utm_medium=appli" target="_blank" rel="noopener">par <b>Eauvéa</b></a>
 </nav>
 
 <header class="hero">
   <svg class="crack" width="54" height="80" viewBox="0 0 54 80" fill="none" stroke="#f39a4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 2l-9 18 13 10-12 16 10 12-8 20"/><path d="M34 30l12 6" opacity=".6"/><path d="M22 46l-12 4" opacity=".6"/></svg>
   <h1 class="disp">Ta maison se fissure ? <em>On veille pour toi.</em></h1>
-  <p>Arrêtés catastrophe naturelle, délais, courriers : tout au même endroit.</p>
+  <p>Arrêtés catastrophe naturelle, délais, courriers et contrôle des canalisations : tout au même endroit.</p>
   <div class="search">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" placeholder="Ta commune (ex : Ingré)" autocomplete="off" aria-label="Rechercher ta commune">
@@ -236,24 +264,26 @@ a{color:var(--clay)}
   <div class="tabs" id="ltabs"><button data-l="mairie" class="on">Mairie</button><button data-l="assureur">Assureur</button></div>
   <div class="paper"><pre id="letter"></pre></div>
   <button class="btn full" id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copier la lettre</button>
+  <button class="btn line full" id="shareLetter">Envoyer la lettre par mail ou message</button>
 </section>
 
-<section class="card">
-  <div class="eyebrow">Être accompagné</div>
-  <h2>Les bons pros, au bon moment</h2>
+<section class="card" id="canalisations">
+  <div class="eyebrow">Avant l'expertise</div>
+  <h2>Fais contrôler tes canalisations</h2>
+  <p class="sub">Une fuite enterrée près des fondations peut aggraver les mouvements du sol. L'expert de l'assureur peut demander à la vérifier.</p>
+  <div id="eauPros"></div>
+  <h2 style="margin-top:24px">Les autres pros utiles</h2>
   <p class="sub">Selon où en est ton dossier.</p>
   <div class="pros">
-    <div class="pro star"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9542b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5 10 5 14.5a7 7 0 0014 0C19 10 12 2.5 12 2.5z"/></svg></div><div><b>Recherche de fuite <span class="tag">avant l'expertise</span></b><span>Une fuite près des fondations aggrave les mouvements du sol, et l'expert de l'assureur le vérifiera. Mieux vaut l'écarter ou la prouver avant son passage.</span></div></div>
-    <div class="pro"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><b>Expert d'assuré</b><span>Il défend <i>tes</i> intérêts face à l'expert de l'assureur : offre trop basse, refus, vétusté contestée.</span></div></div>
+        <div class="pro"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><b>Expert d'assuré</b><span>Il défend <i>tes</i> intérêts face à l'expert de l'assureur : offre trop basse, refus, vétusté contestée.</span></div></div>
     <div class="pro"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20l3-8 4 3 3-6 4 11"/></svg></div><div><b>Étude de sol</b><span>Elle établit le lien entre la sécheresse et les dégâts quand c'est contesté.</span></div></div>
   </div>
-  <button class="btn clay full" id="callme">Être rappelé gratuitement</button>
 </section>
 
 <section class="card" id="sources">
   <div class="eyebrow">Sources officielles</div>
   <h2>D'où viennent les infos</h2>
-  <p class="sub">Lézarde est une appli indépendante : elle n'est ni un service de l'État, ni liée à une administration ou à un assureur. Elle reprend des informations publiques, à vérifier à la source :</p>
+  <p class="sub">Lézarde est une appli gratuite proposée par Eauvéa, entreprise de recherche de fuite à Ingré (45). Elle n'est ni un service de l'État, ni liée à une administration ou à un assureur. Elle reprend des informations publiques, à vérifier à la source :</p>
   <ul class="srclist">
     <li><a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener">Légifrance – Journal officiel</a><span>Les arrêtés de reconnaissance (ou de refus) de l'état de catastrophe naturelle.</span></li>
     <li><a href="https://echanges.dila.gouv.fr/OPENDATA/JORF/" target="_blank" rel="noopener">DILA – données ouvertes du Journal officiel</a><span>Fichiers utilisés pour la mise à jour quotidienne.</span></li>
@@ -263,33 +293,19 @@ a{color:var(--clay)}
   </ul>
 </section>
 
+<section class="card">
+  <div class="eyebrow">Tes voisins aussi</div>
+  <h2>Partage Lézarde dans ta rue</h2>
+  <p class="sub">Plus il y a de maisons signalées dans la commune, plus la demande de la mairie pèse.</p>
+  <button class="btn full" id="shareApp">Partager l'appli</button>
+</section>
+
 <footer>
-  Informations générales, pas un conseil juridique. Vérifie toujours les délais de ton contrat.<br><a href="#sources">Sources officielles</a> · <a href="confidentialite.html">Confidentialité</a>
+  Informations générales, pas un conseil juridique. Vérifie toujours les délais de ton contrat.<br><a href="#sources">Sources officielles</a> · <a href="confidentialite.html">Confidentialité</a><br>Une appli <a href="https://eauvea.fr/?utm_source=lezarde&utm_medium=appli" target="_blank" rel="noopener">Eauvéa</a>, recherche de fuite sans casse · 23 rue du Coin Rond, 45140 Ingré · <a href="tel:+33615366868">06 15 36 68 68</a>
 </footer>
 </div>
 
-<div class="dock"><button class="btn clay" id="alertBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/></svg>M'alerter dès qu'un arrêté paraît</button></div>
-
-<div id="sheetWrap">
-  <div class="sheet-bg" id="sheetBg"></div>
-  <div class="sheet" role="dialog" aria-label="Alerte">
-    <div class="grab"></div>
-    <div id="sheetForm">
-      <div class="eyebrow">Alerte gratuite</div>
-      <h2 class="disp" style="margin:0 0 4px;font-size:24px">On te prévient le jour J</h2>
-      <p class="sub">Dès qu'un arrêté sécheresse paraît pour ta commune, tu reçois un message avec ton compte à rebours de 30 jours.</p>
-      <label>Commune</label><input id="a_com" placeholder="Ingré">
-      <label>E-mail ou téléphone</label><input id="a_contact" placeholder="toi@exemple.fr" inputmode="email">
-      <button class="btn clay full" id="a_ok">Activer mon alerte</button>
-    </div>
-    <div id="sheetDone" class="hidden" style="text-align:center;padding:10px 0 4px">
-      <div style="font-size:42px">✓</div>
-      <h2 class="disp" style="margin:4px 0">C'est noté</h2>
-      <p class="sub" id="doneTxt"></p>
-      <button class="btn full" id="a_close">Fermer</button>
-    </div>
-  </div>
-</div>
+<div class="dock" id="dock"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -316,7 +332,8 @@ let act=-1;
 $('q').addEventListener('input',()=>{
   const v=norm($('q').value); const ul=$('sugg'); ul.innerHTML=''; act=-1;
   if(v.length<2||!INDEX.length) return;
-  const hits=INDEX.filter(c=>c.n.startsWith(v)).concat(INDEX.filter(c=>!c.n.startsWith(v)&&c.n.includes(v))).slice(0,6);
+  const rank=c=>(c.n===v?0:c.n.startsWith(v)?2:4)+(ZONE[dep(c.code)]?0:1);
+  const hits=INDEX.filter(c=>c.n.includes(v)).sort((x,y)=>rank(x)-rank(y)||x.n.localeCompare(y.n)).slice(0,6);
   if(!hits.length){ul.innerHTML='<li style="cursor:default"><span>Commune introuvable : « '+$('q').value.replace(/</g,'')+' »</span></li>';
     ul.firstChild.onclick=()=>{ul.innerHTML='';showNone($('q').value);};return;}
   hits.forEach(c=>{const li=document.createElement('li');li.innerHTML=`<span>${c.nom}</span><small>${c.code.startsWith('97')?c.code.slice(0,3):c.code.slice(0,2)}</small>`;li.onclick=()=>pick(c.code);ul.append(li);});
@@ -333,11 +350,51 @@ function ring(left,total){
   return `<div class="ring"><svg width="112" height="112"><circle cx="56" cy="56" r="48" stroke="rgba(21,22,27,.08)" stroke-width="10" fill="none"/><circle cx="56" cy="56" r="48" stroke="${col}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .8s"/></svg><div class="num">${left}<small>jour${left>1?'s':''}</small></div></div>`;
 }
 
+/* ---------- Eauvéa ---------- */
+const UTM='utm_source=lezarde&utm_medium=appli';
+const ZONE={'45':'le Loiret','28':"l'Eure-et-Loir",'41':'le Loir-et-Cher'};
+const dep=c=>c?(c.startsWith('97')?c.slice(0,3):c.slice(0,2)):'';
+const PAGE=`https://eauvea.fr/maison-fissuree-secheresse/?${UTM}`;
+const wa=nom=>`https://wa.me/33615366868?text=${encodeURIComponent(`Bonjour, je viens de l'appli Lézarde. Ma maison${nom?` à ${nom}`:''} est fissurée et je voudrais faire contrôler les canalisations enterrées.`)}`;
+function acts(nom,camp){return `<div class="acts"><a class="btn blue" href="${PAGE}&utm_campaign=${camp}" target="_blank" rel="noopener">Demander un devis gratuit</a><a class="btn lite" href="tel:+33615366868">Appeler</a><a class="btn lite" href="${wa(nom)}" target="_blank" rel="noopener">WhatsApp</a></div>`;}
+function renderEau(){
+  const d=dep(current&&current.code), inZone=!!ZONE[d], nom=current?current.nom:'';
+  const what=`<ul><li><b>L'arrivée d'eau</b> entre le compteur et la maison : mise en pression, écoute dans le tuyau.</li><li><b>Les évacuations</b> : eaux usées et eaux de pluie, caméra et colorant.</li><li><b>Un rapport photo daté</b>, à joindre à ton dossier. Qu'il y ait une fuite ou non, le résultat est écrit.</li></ul>`;
+  $('eauPros').innerHTML = (!current||inZone)
+    ? `<div class="eau"><h4>Eauvéa contrôle tes réseaux enterrés, sans tranchée pour chercher</h4>${what}${acts(nom,'canalisations')}<small>Eauvéa intervient dans le Loiret, l'Eure-et-Loir et le Loir-et-Cher. C'est l'entreprise qui propose Lézarde. L'assureur reste seul à décider de l'indemnisation.</small></div>`
+    : `<div class="eau"><h4>Ce qu'il faut demander à un spécialiste</h4>${what}<p>Eauvéa, qui propose Lézarde, n'intervient que dans le Loiret, l'Eure-et-Loir et le Loir-et-Cher. Pour ${nom}, choisis une entreprise de recherche de fuite près de chez toi.</p><a class="btn lite full" href="${PAGE}&utm_campaign=hors_zone" target="_blank" rel="noopener">Voir comment se passe un contrôle</a></div>`;
+}
+function eauResult(nom,code,live){
+  const z=ZONE[dep(code)]; if(!z) return '';
+  return `<div class="eau"><h4>${live?"Avant l'expert, fais contrôler tes canalisations":'Des fissures ? Vérifie aussi tes canalisations'}</h4><p>${live?"Une fuite enterrée peut peser dans ton dossier. Mieux vaut le savoir avant le passage de l'expert.":"Une fuite enterrée peut aussi faire bouger le sol. Un contrôle permet de le savoir."} Eauvéa se déplace dans ${z}.</p>${acts(nom,live?'arrete_en_cours':'sans_arrete')}</div>`;
+}
+/* ---------- agenda, partage, bouton du bas ---------- */
+let deadline=null;
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+function calUrl(){
+  const e=new Date(deadline.getTime()); e.setDate(e.getDate()+1);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Dernier jour : déclarer les fissures à mon assureur')+`&dates=${ymd(deadline)}/${ymd(e)}&details=`+encodeURIComponent(`Arrêté sécheresse pour ${current.nom}. Déclaration à envoyer en recommandé avant cette date. Infos : https://manuvb1.github.io/lezarde/`);
+}
+function renderDock(){
+  const z=!current||ZONE[dep(current.code)];
+  $('dock').innerHTML = !current ? '<button class="btn clay" id="dockSearch">Vérifier ma commune</button>'
+    : z ? `<a class="btn clay" href="#canalisations">Faire contrôler mes canalisations</a>`
+    : `<button class="btn clay" id="dockLetter">Préparer mon courrier</button>`;
+  if($('dockSearch')) $('dockSearch').onclick=()=>{$('q').scrollIntoView({behavior:'smooth',block:'center'});$('q').focus({preventScroll:true});};
+  if($('dockLetter')) $('dockLetter').onclick=()=>$('letter').closest('.card').scrollIntoView({behavior:'smooth'});
+}
+async function share(o){try{if(navigator.share){await navigator.share(o);return;}await navigator.clipboard.writeText([o.text,o.url].filter(Boolean).join('\n'));toast('Copié ✓');}catch(e){if(e.name!=='AbortError')toast('Partage impossible ici');}}
+function townsBlock(code){
+  const d=dep(code), j=current.arr[0]&&current.arr[0][2]; if(!j) return '';
+  const l=Object.entries(DATA.communes).filter(([c,v])=>c!==code&&dep(c)===d&&v[1][0]&&v[1][0][2]===j).sort((a,b)=>a[1][0].localeCompare(b[1][0],'fr'));
+  return l.length?`<details><summary>${l.length} autre${l.length>1?'s':''} commune${l.length>1?'s':''} du ${d} dans le même arrêté</summary><div class="towns">${l.map(([c,v])=>`<button data-c="${c}">${v[0]}</button>`).join('')}</div></details>`:'';
+}
+
 const SRC=`<div class="src">Source officielle : arrêtés interministériels publiés au <a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener">Journal officiel (Légifrance)</a> et base CatNat de <a href="https://www.georisques.gouv.fr/" target="_blank" rel="noopener">Géorisques</a>. Vérifie l'arrêté à la source avant d'agir.</div>`;
 function pick(code,scroll=true){
-  const [nom,arr,refus=[]]=DATA.communes[code]; current={code,nom,arr};
+  const [nom,arr,refus=[]]=DATA.communes[code]; const before=store.get('lz_seen')||{}, prev=before[code], fresh=prev!==undefined&&arr[0]&&arr[0][2]>prev; before[code]=arr[0]?arr[0][2]:''; store.set('lz_seen',before); current={code,nom,arr}; deadline=null; let live=false;
   $('sugg').innerHTML=''; $('q').value=nom; store.set('lz_commune',code);
-  $('f_commune').value=$('f_commune').value||nom; $('a_com').value=nom;
+  $('f_commune').value=$('f_commune').value||nom;
   const head=(chip,cls)=>`<div class="res-head"><div><div class="eyebrow">Ta commune · ${code.slice(0,2)}</div><h3>${nom}</h3></div><span class="chip ${cls}">${chip}</span></div>`;
   const last=arr[0], rej=refus[0];
   const daysLeft=(j,n)=>Math.round((parse(j).getTime()+n*DAY-today())/DAY);
@@ -349,8 +406,8 @@ function pick(code,scroll=true){
     $('jor').value=rej[2]; setStage('c');
   } else if(last && daysLeft(last[2],30)>=0){
     const l=daysLeft(last[2],30);
-    html=head('Arrêté en cours',l<=7?'warn':'ok')+`<div class="ringbox">${ring(l,30)}<p>Un arrêté sécheresse est paru au JO le <b>${fr(last[2])}</b>. Déclare ton sinistre à ton assureur avant le <b>${dl(last[2],30)}</b>.</p></div>`;
-    $('jo').value=last[2]; setStage('b');
+    html=head('Arrêté en cours',l<=7?'warn':'ok')+`<div class="ringbox">${ring(l,30)}<p>Un arrêté sécheresse est paru au JO le <b>${fr(last[2])}</b>. Déclare ton sinistre à ton assureur avant le <b>${dl(last[2],30)}</b>.</p></div><a class="btn line full" id="cal" target="_blank" rel="noopener">Ajouter la date limite à mon agenda</a>`;
+    live=true; deadline=new Date(parse(last[2])); deadline.setDate(deadline.getDate()+30); $('jo').value=last[2]; setStage('b');
   } else if(last){
     const yrs=Math.floor((today()-parse(last[2]))/DAY/365.25);
     html=head("Pas d'arrêté récent",'neutral')+`<div class="last">Dernier arrêté sécheresse : <b>JO du ${fr(last[2])}</b>, pour la période ${frs(last[0])} – ${frs(last[1])}${yrs>=1?` (il y a ${yrs} an${yrs>1?'s':''})`:''}.<br><span style="color:var(--muted);font-size:14px">Des fissures récentes ? Signale-les à ta mairie : c'est elle qui demande la reconnaissance.</span></div>`;
@@ -361,22 +418,25 @@ function pick(code,scroll=true){
   }
   const hist=arr.map(x=>[...x,'R']).concat(refus.map(x=>[...x,'X'])).sort((a,b)=>b[2].localeCompare(a[2]));
   if(hist.length) html+=`<details><summary>Historique (${hist.length} décision${hist.length>1?'s':''})</summary><ul class="timeline">${hist.map(([d,f,j,s])=>`<li><b>${frs(d)} – ${frs(f)}</b>${s==='X'?' <span style="color:var(--red);font-weight:600">· rejetée</span>':''}<br>JO du ${fr(j)}</li>`).join('')}</ul></details>`;
-  html+=SRC;
+  html+=eauResult(nom,code,live)+(live?townsBlock(code):'')+SRC;
+  if(fresh) html='<div class="note" style="margin:0 0 14px"><b>Du nouveau :</b> un arrêté est paru depuis ta dernière visite.</div>'+html;
   const r=$('result'); r.innerHTML=html; r.classList.remove('hidden','fade'); void r.offsetWidth; r.classList.add('fade');
+  if($('cal')) $('cal').href=calUrl();
+  r.querySelectorAll('.towns button').forEach(b=>b.onclick=()=>pick(b.dataset.c));
   if(scroll) r.scrollIntoView({behavior:'smooth',block:'start'});
-  renderLetter();
+  renderLetter(); renderEau(); renderDock();
 }
 function showNone(txt){
   current=null; const r=$('result');
   r.innerHTML=`<div class="res-head"><div><div class="eyebrow">Ta commune</div><h3>${txt.replace(/</g,'')}</h3></div><span class="chip neutral">Aucun arrêté connu</span></div><div class="last">Aucun arrêté sécheresse enregistré pour cette commune${DATA&&DATA.demo?' dans la démo (seules quelques communes autour d\'Orléans y sont)':''}. Si tu as des fissures, c'est le moment de le signaler à ta mairie.</div>`+SRC;
-  r.classList.remove('hidden'); setStage('a'); r.scrollIntoView({behavior:'smooth',block:'start'});
+  r.classList.remove('hidden'); setStage('a'); r.scrollIntoView({behavior:'smooth',block:'start'}); renderEau(); renderDock();
 }
 
 /* ---------- stages & checklist ---------- */
 let stage='a', letterType='mairie', checked=store.get('lz_checked')||{};
 const TODOS={
- a:[['a1',"Photographier chaque fissure, datée, avec un mètre pour l'échelle"],['a2',"Poser des témoins (jauges ou repères datés) pour suivre l'évolution"],['a3',"Écrire à la mairie pour signaler les dégâts"],['a4',"Prévenir ton assureur dès maintenant, à titre conservatoire"],['a5',"Inciter tes voisins touchés à écrire aussi : plus il y a de dossiers, plus la demande pèse"],['a6',"Garder factures et devis (travaux, relogement éventuel)"]],
- b:[['b1',"Déclarer le sinistre à l'assureur dans les 30 jours, en recommandé avec accusé de réception"],['b2',"Joindre photos datées, copie du courrier à la mairie et description des dégâts"],['b3',"Ne rien réparer ni jeter avant le passage de l'expert"],['b4',"Faire écarter une éventuelle fuite près des fondations avant l'expertise"],['b5',"Noter la date de passage de l'expert et demander son rapport"],['b6',"Offre trop basse ? Solliciter un expert d'assuré"]],
+ a:[['a1',"Photographier chaque fissure, datée, avec un mètre pour l'échelle"],['a2',"Poser des témoins (jauges ou repères datés) pour suivre l'évolution"],['a3',"Écrire à la mairie pour signaler les dégâts"],['a4',"Prévenir ton assureur dès maintenant, à titre conservatoire"],['a5',"Inciter tes voisins touchés à écrire aussi : plus il y a de dossiers, plus la demande pèse"],['a7',"Faire contrôler les canalisations enterrées : une fuite peut aussi faire bouger le sol"],['a6',"Garder factures et devis (travaux, relogement éventuel)"]],
+ b:[['b1',"Déclarer le sinistre à l'assureur dans les 30 jours, en recommandé avec accusé de réception"],['b2',"Joindre photos datées, copie du courrier à la mairie et description des dégâts"],['b3',"Ne rien réparer ni jeter avant le passage de l'expert"],['b4',"Faire contrôler les canalisations enterrées avant l'expertise"],['b5',"Noter la date de passage de l'expert et demander son rapport"],['b6',"Offre trop basse ? Solliciter un expert d'assuré"]],
  c:[['c1',"Récupérer la décision de refus et sa date de publication"],['c2',"Contacter la mairie : elle peut former un recours"],['c3',"Fédérer les sinistrés de la commune (collectif, association)"],['c4',"Continuer à documenter l'évolution des fissures"],['c5',"Vérifier si une aide ou un fonds de soutien existe"]]
 };
 function setStage(s){
@@ -468,14 +528,13 @@ $('jo').oninput=()=>{countdown('countB','jo',30,"Déclare à ton assureur");rend
 $('jor').oninput=()=>countdown('countC','jor',61,"Recours à déposer");
 ['f_nom','f_commune','f_adr','f_ass','f_contrat','f_date','f_type','f_desc'].forEach(id=>$(id).addEventListener('input',renderLetter));
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('letter').textContent);toast('Lettre copiée ✓');}catch(e){toast('Sélectionne le texte pour le copier');}};
-$('callme').onclick=()=>toast('Bêta : la mise en relation arrive bientôt');
-function openSheet(){$('sheetWrap').classList.add('open');$('sheetForm').classList.remove('hidden');$('sheetDone').classList.add('hidden');}
-function closeSheet(){$('sheetWrap').classList.remove('open');}
-$('alertBtn').onclick=openSheet; $('sheetBg').onclick=closeSheet; $('a_close').onclick=closeSheet;
-$('a_ok').onclick=()=>{const c=val('a_com'),k=val('a_contact'); if(!c||!k){toast('Indique ta commune et ton contact');return;}
-  store.set('lz_alert',{c,k}); $('doneTxt').textContent=`Version bêta : ton inscription pour ${c} est gardée sur cet appareil. Les vraies alertes arrivent avec la mise en ligne.`;
-  $('sheetForm').classList.add('hidden');$('sheetDone').classList.remove('hidden');};
-
+$('shareLetter').onclick=()=>share({title:'Courrier sécheresse',text:$('letter').textContent});
+$('shareApp').onclick=()=>share({title:'Lézarde',text:'Ta maison se fissure ? Vérifie si ta commune est reconnue en catastrophe naturelle et combien de jours il te reste pour déclarer.',url:'https://manuvb1.github.io/lezarde/'});
+if(store.get('lz_alert')){ // anciennes inscriptions : aucune alerte n'est envoyée, on le dit
+  const n=document.createElement('div'); n.className='note'; n.innerHTML="<b>À savoir :</b> Lézarde n'envoie pas de message. Ton inscription à l'alerte n'a pas été transmise. Rouvre l'appli de temps en temps : si un arrêté est paru pour ta commune, il s'affiche en premier. <button class=\"btn line full\">J'ai compris</button>";
+  document.querySelector('.hero').after(n); n.querySelector('button').onclick=()=>{try{localStorage.removeItem('lz_alert')}catch(e){} n.remove();};
+}
+renderEau(); renderDock();
 setStage('a');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
