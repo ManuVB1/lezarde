@@ -394,7 +394,7 @@ const SRC=`<div class="src">Source officielle : arrêtés interministériels pub
 function pick(code,scroll=true){
   const [nom,arr,refus=[]]=DATA.communes[code]; const before=store.get('lz_seen')||{}, prev=before[code], fresh=prev!==undefined&&arr[0]&&arr[0][2]>prev; before[code]=arr[0]?arr[0][2]:''; store.set('lz_seen',before); current={code,nom,arr}; deadline=null; let live=false;
   $('sugg').innerHTML=''; $('q').value=nom; store.set('lz_commune',code);
-  $('f_commune').value=$('f_commune').value||nom;
+  $('f_commune').value=nom; $('jo').value=''; $('jor').value=''; // le courrier suit la commune choisie
   const head=(chip,cls)=>`<div class="res-head"><div><div class="eyebrow">Ta commune · ${code.slice(0,2)}</div><h3>${nom}</h3></div><span class="chip ${cls}">${chip}</span></div>`;
   const last=arr[0], rej=refus[0];
   const daysLeft=(j,n)=>Math.round((parse(j).getTime()+n*DAY-today())/DAY);
@@ -427,7 +427,7 @@ function pick(code,scroll=true){
   renderLetter(); renderEau(); renderDock();
 }
 function showNone(txt){
-  current=null; const r=$('result');
+  current=null; $('f_commune').value=txt.trim(); $('jo').value=''; $('jor').value=''; const r=$('result');
   r.innerHTML=`<div class="res-head"><div><div class="eyebrow">Ta commune</div><h3>${txt.replace(/</g,'')}</h3></div><span class="chip neutral">Aucun arrêté connu</span></div><div class="last">Aucun arrêté sécheresse enregistré pour cette commune${DATA&&DATA.demo?' dans la démo (seules quelques communes autour d\'Orléans y sont)':''}. Si tu as des fissures, c'est le moment de le signaler à ta mairie.</div>`+SRC;
   r.classList.remove('hidden'); setStage('a'); r.scrollIntoView({behavior:'smooth',block:'start'}); renderEau(); renderDock();
 }
@@ -464,6 +464,7 @@ function countdown(box,inp,days,label){
 /* ---------- letters ---------- */
 const val=id=>$(id).value.trim();
 const dfr=id=>$(id).value?parse($(id).value).toLocaleDateString('fr-FR'):'[date]';
+const deCom=c=>/^Le /.test(c)?'du '+c.slice(3):/^Les /.test(c)?'des '+c.slice(4):/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(c)?"d'"+c:'de '+c;
 function renderLetter(){
   const nom=val('f_nom')||'[Nom Prénom]',adr=val('f_adr')||'[Adresse du logement]',com=val('f_commune')||'[Commune]',ass=val('f_ass')||'[Assureur]',ctr=val('f_contrat')||'[N° de contrat]',type=$('f_type').value,
   desc=val('f_desc')||'[Description précise : emplacement, longueur et largeur des fissures, portes ou fenêtres qui coincent…]',d=dfr('f_date'),now=new Date().toLocaleDateString('fr-FR'),jo=$('jo').value?dfr('jo'):'[date de parution au JO]';
@@ -472,7 +473,7 @@ function renderLetter(){
 ${adr}
 
 À l'attention de Madame / Monsieur le Maire
-Mairie de ${com}
+Mairie ${deCom(com)}
 
 Le ${now}
 
@@ -506,7 +507,7 @@ Lettre recommandée avec accusé de réception
 
 Madame, Monsieur,
 
-La commune de ${com} a été reconnue en état de catastrophe naturelle au titre de la sécheresse par arrêté publié au Journal officiel le ${jo}.
+La commune ${deCom(com)} a été reconnue en état de catastrophe naturelle au titre de la sécheresse par arrêté publié au Journal officiel le ${jo}.
 
 Je vous déclare les dommages subis par mon habitation (${type}), située ${adr}, constatés depuis le ${d} :
 
